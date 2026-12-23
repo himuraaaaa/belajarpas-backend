@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { PrismaModule } from './prisma/prisma.module';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { AuthModule } from './auth/auth.module.js';
+import { QuizModule } from './quiz/quiz.module.js';
+import { QuestionsModule } from './questions/questions.module.js';
 
 @Module({
   imports: [
@@ -10,7 +12,9 @@ import { PrismaModule } from './prisma/prisma.module';
       isGlobal: true,
       envFilePath: ['.env.local', '.env'],
     }),
-    PrismaModule,
+    QuestionsModule,
+    QuizModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
